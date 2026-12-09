@@ -15,7 +15,7 @@ export default function Buyurtmalar() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><h1 className="text-3xl font-extrabold">{t("Buyurtmalar")}</h1><p className="mt-1 text-ink-500">{t("Ustalar uchun ochiq ishlar — taklif bering va mijoz toping")}</p></div>
+        <div><h1 className="font-headline text-4xl">{t("Buyurtmalar")}</h1><p className="mt-1 text-ink-500">{t("Ustalar uchun ochiq ishlar — taklif bering va mijoz toping")}</p></div>
         <Link to="/buyurtma/yangi" className="btn-primary"><Plus size={16} />{t("Buyurtma berish")}</Link>
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2">

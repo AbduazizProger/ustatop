@@ -15,17 +15,17 @@ export function Field({ label, value, min, max, step = 0.1, unit = 'm', onChange
   return (
     <div>
       <div className="mb-1 flex items-center justify-between">
-        <span className="text-xs font-semibold text-ink-500">{t(label)}</span>
+        <span className="text-xs font-semibold text-ink-600">{t(label)}</span>
         <span className="flex items-center gap-1">
           <input
             type="number" inputMode="decimal" min={min} max={max} step={step} value={Number(value.toFixed(2))}
             onChange={(e) => { const v = parseFloat(e.target.value); if (!Number.isNaN(v)) onChange(Math.min(max, Math.max(min, v))) }}
-            className="w-16 rounded-lg border-0 bg-ink-50 px-2 py-1 text-right text-sm font-semibold ring-1 ring-ink-200 focus:ring-2 focus:ring-brand-400"
+            className="tabular min-h-tap w-20 rounded-lg border-0 bg-ink-50 px-2 text-right text-sm font-semibold ring-1 ring-ink-200 focus:ring-2 focus:ring-ink-800"
           />
           <span className="text-xs text-ink-400">{t(unit)}</span>
         </span>
       </div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} className="w-full accent-brand-500" />
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} className="w-full accent-ink-800" />
     </div>
   )
 }
@@ -56,7 +56,7 @@ export function DescribeCard() {
   const apply = usePlanner((s) => s.applyDescription)
   const parsed = usePlanner((s) => s.lastParse)
   return (
-    <Card title={t("Xonangizni tasvirlab bering")} icon={<Wand2 size={16} className="text-brand-600" />}>
+    <Card title={t("Xonangizni tasvirlab bering")} icon={<Wand2 size={16} className="text-ink-800" />}>
       <textarea
         value={description}
         onChange={(e) => setDescription(e.target.value)}
@@ -66,7 +66,7 @@ export function DescribeCard() {
       />
       <div className="mt-2 flex flex-wrap gap-1.5">
         {EXAMPLES.map((e) => (
-          <button key={e} onClick={() => setDescription(t(e))} className="chip max-w-full truncate hover:bg-brand-100 hover:text-ink-800" title={t(e)}>
+          <button key={e} onClick={() => setDescription(t(e))} className="chip max-w-full truncate hover:bg-ink-100 hover:text-ink-800" title={t(e)}>
             {t(e).length > 34 ? t(e).slice(0, 33) + '…' : t(e)}
           </button>
         ))}
@@ -75,9 +75,9 @@ export function DescribeCard() {
         <Wand2 size={16} /> {t("3D dizayn yaratish")}
       </button>
       {parsed && (
-        <div className="mt-3 rounded-xl bg-brand-50 p-3 text-xs">
+        <div className="mt-3 rounded-xl bg-ink-50 p-3 text-xs">
           <p className="mb-1.5 font-semibold text-ink-700">{parsed.chips.length ? t('Tushunganlarim:') : t("Hech narsa aniqlanmadi — o'lchamni yozing (masalan 5x4 metr).")}</p>
-          <div className="flex flex-wrap gap-1.5">{parsed.chips.map((c) => <span key={c} className="chip bg-white ring-1 ring-brand-200">{c}</span>)}</div>
+          <div className="flex flex-wrap gap-1.5">{parsed.chips.map((c) => <span key={c} className="chip bg-white">{c}</span>)}</div>
         </div>
       )}
     </Card>
@@ -98,10 +98,10 @@ export function RoomCard() {
   const setAccentOn = usePlanner((s) => s.setAccentOn)
   const relayout = usePlanner((s) => s.relayout)
   return (
-    <Card title={t("Xona parametrlari")} aside={<span className="text-xs font-semibold text-ink-400">{(room.w * room.d).toFixed(1)} {t("m²")}</span>}>
+    <Card title={t("Xona parametrlari")} aside={<span className="tabular text-xs font-semibold text-ink-500">{(room.w * room.d).toFixed(1)} {t("m²")}</span>}>
       <div className="grid grid-cols-3 gap-1.5">
         {(Object.keys(ROOM_LABEL) as RoomType[]).map((rt) => (
-          <button key={rt} onClick={() => setRoom({ type: rt })} className={cx('rounded-xl px-2 py-2 text-xs font-semibold ring-1 transition', room.type === rt ? 'bg-ink-800 text-white ring-ink-800' : 'bg-white text-ink-600 ring-ink-200 hover:bg-ink-50')}>
+          <button key={rt} onClick={() => setRoom({ type: rt })} className={cx('min-h-tap rounded-xl px-2 text-xs font-semibold ring-1 transition', room.type === rt ? 'bg-brand-400 text-ink-800 ring-brand-400' : 'bg-white text-ink-600 ring-ink-200 hover:bg-ink-50')}>
             {t(ROOM_LABEL[rt])}
           </button>
         ))}
@@ -114,7 +114,7 @@ export function RoomCard() {
       <p className="label mt-4">{t("Uslub")}</p>
       <div className="flex flex-wrap gap-1.5">
         {(Object.keys(STYLE_LABEL) as StyleId[]).map((s) => (
-          <button key={s} onClick={() => setStyle(s)} className={cx('rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition', room.style === s ? 'bg-brand-400 text-ink-900 ring-brand-400' : 'bg-white text-ink-600 ring-ink-200 hover:bg-ink-50')}>
+          <button key={s} onClick={() => setStyle(s)} className={room.style === s ? 'pill-on' : 'pill-off'}>
             {t(STYLE_LABEL[s])}
           </button>
         ))}
@@ -122,24 +122,24 @@ export function RoomCard() {
       <p className="label mt-4">{t("Pol")}</p>
       <div className="flex flex-wrap gap-1.5">
         {(Object.keys(FLOOR_LABEL) as FloorType[]).map((f) => (
-          <button key={f} onClick={() => setFloorType(f)} className={cx('rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition', look.floorType === f ? 'bg-ink-800 text-white ring-ink-800' : 'bg-white text-ink-600 ring-ink-200 hover:bg-ink-50')}>
+          <button key={f} onClick={() => setFloorType(f)} className={look.floorType === f ? 'pill-on' : 'pill-off'}>
             {t(FLOOR_LABEL[f])}
           </button>
         ))}
-        {floorType && <button onClick={() => setFloorType(null)} className="text-xs font-semibold text-ink-400 underline">{t("tiklash")}</button>}
+        {floorType && <button onClick={() => setFloorType(null)} className="inline-flex min-h-tap items-center text-xs font-semibold text-ink-500 underline">{t("tiklash")}</button>}
       </div>
       <p className="label mt-4">{t("Devor rangi")}</p>
       <div className="flex flex-wrap items-center gap-2">
         {wallSwatches.map((c) => (
-          <button key={c} aria-label={c} onClick={() => setWallColor(c)} style={{ background: c }} className={cx('h-7 w-7 rounded-full ring-2 ring-offset-2 transition', wallColor === c ? 'ring-brand-500' : 'ring-ink-100')} />
+          <button key={c} aria-label={c} aria-pressed={wallColor === c} onClick={() => setWallColor(c)} className="grid min-h-tap min-w-tap place-items-center"><span style={{ background: c }} className={cx('block h-8 w-8 rounded-full ring-2 ring-offset-2 transition', wallColor === c ? 'ring-ink-800' : 'ring-ink-100')} /></button>
         ))}
-        <button onClick={() => setWallColor(null)} className="text-xs font-semibold text-ink-400 underline">{t("uslubniki")}</button>
+        <button onClick={() => setWallColor(null)} className="inline-flex min-h-tap items-center text-xs font-semibold text-ink-500 underline">{t("uslubniki")}</button>
       </div>
-      <label className="mt-3 flex cursor-pointer items-center gap-2 text-sm text-ink-600">
-        <input type="checkbox" checked={accentOn} onChange={(e) => setAccentOn(e.target.checked)} className="h-4 w-4 accent-brand-500" />
+      <label className="mt-3 flex min-h-tap cursor-pointer items-center gap-3 text-sm text-ink-600">
+        <input type="checkbox" checked={accentOn} onChange={(e) => setAccentOn(e.target.checked)} className="h-5 w-5 accent-ink-800" />
         {t('Aksent devor (karavot / TV orqasida)')}
       </label>
-      <button onClick={relayout} className="btn-ghost mt-4 w-full"><RotateCw size={15} /> {t("Mebelni qayta joylashtirish")}</button>
+      <button onClick={relayout} className="btn-ghost mt-4 w-full"><RotateCw size={16} /> {t("Mebelni qayta joylashtirish")}</button>
     </Card>
   )
 }
@@ -151,20 +151,20 @@ export function OpeningsCard() {
   const update = usePlanner((s) => s.updateOpening)
   const remove = usePlanner((s) => s.removeOpening)
   return (
-    <Card title={t("Eshik va derazalar")} icon={<DoorOpen size={16} className="text-brand-600" />}
+    <Card title={t("Eshik va derazalar")} icon={<DoorOpen size={16} className="text-ink-800" />}
       aside={<div className="flex gap-1.5"><button onClick={() => add('door')} className="chip hover:bg-brand-100"><Plus size={12} />{t("Eshik")}</button><button onClick={() => add('window')} className="chip hover:bg-brand-100"><Plus size={12} />{t("Deraza")}</button></div>}>
       <div className="space-y-3">
-        {room.openings.length === 0 && <p className="text-sm text-ink-400">{t("Hozircha yo'q — yuqoridagi tugma bilan qo'shing.")}</p>}
+        {room.openings.length === 0 && <p className="text-sm text-ink-500">{t("Hozircha yo'q — yuqoridagi tugma bilan qo'shing.")}</p>}
         {room.openings.map((o) => {
           const len = wallGeom(room, o.wall).length
           return (
             <div key={o.id} className="rounded-xl bg-ink-50 p-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold">{o.type === 'door' ? t('Eshik') : t('Deraza')}</span>
-                <select value={o.wall} onChange={(e) => update(o.id, { wall: e.target.value as WallId })} className="rounded-lg border-0 bg-white py-1 pl-2 pr-7 text-xs ring-1 ring-ink-200">
+                <select value={o.wall} onChange={(e) => update(o.id, { wall: e.target.value as WallId })} className="min-h-tap rounded-lg border-0 bg-white pl-2 pr-7 text-xs ring-1 ring-ink-200">
                   {WALLS.map((w) => <option key={w} value={w}>{t(WALL_LABEL[w])}</option>)}
                 </select>
-                <button onClick={() => remove(o.id)} aria-label={t("O'chirish")} className="rounded-lg p-1.5 text-ink-400 hover:bg-white hover:text-red-600"><Trash2 size={15} /></button>
+                <button onClick={() => remove(o.id)} aria-label={t("O'chirish")} className="grid min-h-tap min-w-tap place-items-center rounded-lg text-ink-500 hover:bg-white hover:text-danger"><Trash2 size={16} /></button>
               </div>
               <div className="mt-2 space-y-2">
                 <Field label="Chap burchakdan" value={o.offset} min={0.3} max={Math.max(0.5, len - 0.3)} step={0.05} onChange={(v) => update(o.id, { offset: v })} />
@@ -191,18 +191,18 @@ export function FurnitureCard() {
   const groups = kindsByGroup()
   void room
   return (
-    <Card title={t("Mebel")} aside={<span className="text-xs text-ink-400">{items.length} {t("ta buyum")}</span>}>
+    <Card title={t("Mebel")} aside={<span className="text-xs text-ink-500">{items.length} {t("ta buyum")}</span>}>
       {sel ? (
-        <div className="rounded-xl bg-brand-50 p-3 ring-1 ring-brand-200">
+        <div className="rounded-xl bg-ink-50 p-3 ring-1 ring-ink-100">
           <p className="text-sm font-bold">{t(catalog[sel.kind].label)}</p>
           <p className="mb-2 text-xs text-ink-500">{catalog[sel.kind].size[0]} × {catalog[sel.kind].size[2]} {t("m · sichqoncha bilan suring")}</p>
           <div className="mb-2 flex flex-wrap gap-2">
-            {itemSwatches.map((c) => <button key={c} aria-label={c} onClick={() => update(sel.id, { color: c })} style={{ background: c }} className={cx('h-6 w-6 rounded-full ring-2 ring-offset-1', sel.color === c ? 'ring-ink-800' : 'ring-white')} />)}
-            {sel.color && <button onClick={() => update(sel.id, { color: undefined })} className="text-xs font-semibold text-ink-500 underline">{t("asl rang")}</button>}
+            {itemSwatches.map((c) => <button key={c} aria-label={c} aria-pressed={sel.color === c} onClick={() => update(sel.id, { color: c })} className="grid min-h-tap min-w-tap place-items-center"><span style={{ background: c }} className={cx('block h-7 w-7 rounded-full ring-2 ring-offset-1', sel.color === c ? 'ring-ink-800' : 'ring-white')} /></button>)}
+            {sel.color && <button onClick={() => update(sel.id, { color: undefined })} className="inline-flex min-h-tap items-center text-xs font-semibold text-ink-500 underline">{t("asl rang")}</button>}
           </div>
           <div className="flex gap-2">
-            <button onClick={() => rotate(sel.id)} className="btn-ghost flex-1 !py-2"><RotateCw size={14} /> {t("Burish")}</button>
-            <button onClick={() => { remove(sel.id); useUi.getState().select(null) }} className="btn-ghost flex-1 !py-2 text-red-600"><Trash2 size={14} /> {t("O'chirish")}</button>
+            <button onClick={() => rotate(sel.id)} className="btn-ghost flex-1"><RotateCw size={14} /> {t("Burish")}</button>
+            <button onClick={() => { remove(sel.id); useUi.getState().select(null) }} className="btn-ghost flex-1 !text-danger"><Trash2 size={14} /> {t("O'chirish")}</button>
           </div>
         </div>
       ) : (

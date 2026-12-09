@@ -33,13 +33,13 @@ export default function Ustalar() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
-      <h1 className="text-3xl font-extrabold">{t("Ustalar")}</h1>
+      <h1 className="font-headline text-4xl">{t("Ustalar")}</h1>
       <p className="mt-1 text-ink-500">{list.length} {t("ta usta topildi")}</p>
 
       <div className="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1">
-        <button onClick={() => set('kategoriya', '')} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold ring-1 ${!cat ? 'bg-ink-900 text-white ring-ink-900' : 'bg-white text-ink-600 ring-ink-200'}`}>{t("Hammasi")}</button>
+        <button onClick={() => set('kategoriya', '')} className={`shrink-0 min-h-tap rounded-full px-4 text-sm font-semibold ring-1 ${!cat ? 'bg-brand-400 text-ink-800 ring-brand-400' : 'bg-white text-ink-600 ring-ink-200 hover:bg-ink-50'}`}>{t("Hammasi")}</button>
         {categories.map((c) => (
-          <button key={c.id} onClick={() => set('kategoriya', c.id)} className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold ring-1 ${cat === c.id ? 'bg-ink-900 text-white ring-ink-900' : 'bg-white text-ink-600 ring-ink-200 hover:bg-ink-50'}`}>
+          <button key={c.id} onClick={() => set('kategoriya', c.id)} className={`inline-flex min-h-tap shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold ring-1 ${cat === c.id ? 'bg-brand-400 text-ink-800 ring-brand-400' : 'bg-white text-ink-600 ring-ink-200 hover:bg-ink-50'}`}>
             <CategoryIcon name={c.icon} size={14} />{t(c.name)}
           </button>
         ))}
@@ -54,8 +54,8 @@ export default function Ustalar() {
               <select id="r" className="input" value={region} onChange={(e) => set('hudud', e.target.value)}><option value="">{t("Barchasi")}</option>{regions.map((r) => <option key={r} value={r}>{t(r)}</option>)}</select></div>
             <div><label className="label" htmlFor="s">{t("Saralash")}</label>
               <select id="s" className="input" value={sort} onChange={(e) => setSort(e.target.value as Sort)}><option value="rating">{t("Reyting bo'yicha")}</option><option value="price">{t("Arzonroq")}</option><option value="exp">{t("Tajriba bo'yicha")}</option></select></div>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-brand-500" checked={onlyVerified} onChange={(e) => setOnlyVerified(e.target.checked)} />{t("Faqat tasdiqlanganlar")}</label>
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-brand-500" checked={onlyFree} onChange={(e) => setOnlyFree(e.target.checked)} />{t("Hozir bo'sh")}</label>
+            <label className="flex min-h-tap items-center gap-3 text-sm"><input type="checkbox" className="h-5 w-5 accent-ink-800" checked={onlyVerified} onChange={(e) => setOnlyVerified(e.target.checked)} />{t("Faqat tasdiqlanganlar")}</label>
+            <label className="flex min-h-tap items-center gap-3 text-sm"><input type="checkbox" className="h-5 w-5 accent-ink-800" checked={onlyFree} onChange={(e) => setOnlyFree(e.target.checked)} />{t("Hozir bo'sh")}</label>
           </div>
         </aside>
         <div>

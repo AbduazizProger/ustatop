@@ -28,20 +28,20 @@ export default function YangiBuyurtma() {
 
   if (done) return (
     <div className="mx-auto max-w-lg px-4 py-24 text-center">
-      <CheckCircle2 size={56} className="mx-auto text-emerald-500" />
-      <h1 className="mt-4 text-2xl font-extrabold">{t("Buyurtma qabul qilindi!")}</h1>
-      <p className="mt-2 text-ink-500">Ustalardan takliflar tez orada keladi. (Demo — ma'lumot saqlanmaydi.)</p>
+      <CheckCircle2 size={56} className="mx-auto text-ok" />
+      <h1 className="font-headline mt-4 text-4xl">{t("Buyurtma qabul qilindi!")}</h1>
+      <p className="mt-2 text-ink-500">{t("Ustalardan takliflar tez orada keladi. (Demo — ma'lumot saqlanmaydi.)")}</p>
       <div className="mt-6 flex justify-center gap-3"><Link to="/buyurtmalar" className="btn-primary">{t("Buyurtmalar")}</Link><Link to="/" className="btn-ghost">{t("Bosh sahifa")}</Link></div>
     </div>
   )
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="text-3xl font-extrabold">{t("Yangi buyurtma")}</h1>
+      <h1 className="font-headline text-4xl">{t("Yangi buyurtma")}</h1>
       <p className="mt-1 text-ink-500">{usta ? `${usta.name} ${t('ga yuboriladi')}` : t("Ishni tasvirlab bering — ustalar o'z takliflarini yuborishadi")}</p>
       {fromDesign && (
-        <div className="mt-5 flex items-start gap-3 rounded-2xl bg-brand-50 p-4 ring-1 ring-brand-200">
-          <Box className="mt-0.5 shrink-0 text-brand-600" size={20} />
+        <div className="mt-5 flex items-start gap-3 rounded-2xl bg-info-tint p-4 ring-1 ring-info/20">
+          <Box className="mt-0.5 shrink-0 text-info" size={20} />
           <p className="text-sm text-ink-700">{t("Maydonlar 3D dizayningiz asosida to'ldirildi. Xohlasangiz o'zgartiring.")}</p>
         </div>
       )}
@@ -54,7 +54,7 @@ export default function YangiBuyurtma() {
         <div><label className="label" htmlFor="d">{t("Tavsif")}</label><textarea id="d" required rows={5} className="input" value={desc} onChange={(e) => setDesc(e.target.value)} placeholder={t("Ish hajmi, material, muddat…")} /></div>
         <div><label className="label" htmlFor="b">{t("Byudjet (so'm)")}</label><input id="b" inputMode="numeric" className="input" value={budget} onChange={(e) => setBudget(e.target.value.replace(/\D/g, ''))} placeholder={t("Masalan: 2000000")} /></div>
         <div><label className="label" htmlFor="p">{t("Telefon")}</label><input id="p" required className="input" placeholder="+998 90 123 45 67" /></div>
-        <button className="btn-primary w-full !py-3">{t("Buyurtmani yuborish")}</button>
+        <button className="btn-primary w-full">{t("Buyurtmani yuborish")}</button>
       </form>
     </div>
   )
