@@ -242,7 +242,7 @@ const fmt = (n: number) => n.toFixed(1).replace('.', ',') + ' m'
 function Dimensions({ room }: { room: RoomSpec }) {
   const tag = (txt: string, pos: [number, number, number]) => (
     <Html position={pos} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
-      <div className="whitespace-nowrap rounded-md bg-ink-900/85 px-1.5 py-0.5 text-[11px] font-semibold text-white">{txt}</div>
+      <div className="s3-dim">{txt}</div>
     </Html>
   )
   return (

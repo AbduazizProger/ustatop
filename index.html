@@ -2,17 +2,45 @@
 <html lang="uz">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="UstaTop — O'zbekistondagi ustalar va qurilish xizmatlari bozori. 3D interyer dizayn." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="STROY — qurilish do‘konlari, smeta va ustalar bitta ilovada." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#13233F" />
+    <meta name="theme-color" content="#0E1A30" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Archivo:wdth,wght@62..125,900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-    <title>UstaTop — Ustalar bozori</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Archivo:wdth,wght@62..125,700..900&display=swap" />
+    <title>STROY D Versiya</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+<div class="chrome">
+  <b>STROY · D versiya</b><span>A uslubi · B logotipi · to‘q ko‘k matn · bozor skladlari orqali</span>
+  <span class="sp"></span>
+  <div class="dev" role="group" aria-label="Ko‘rinish"><button type="button" data-dev="phone" aria-pressed="true">Telefon</button><button type="button" data-dev="desk" aria-pressed="false">Kompyuter</button></div>
+</div>
+
+<div class="stage phone" id="stage">
+  <div class="frame" id="frame">
+    <div class="scroller" id="scroller">
+      <header class="hd"><div class="hd-in">
+        <a class="logo" href="#asosiy" aria-label="STROY bosh sahifa" id="logo"></a>
+        <button class="loc" data-act="loc" aria-label="Manzilni tanlash" id="locbtn"></button>
+        <div class="acts">
+          <a class="ib" href="#bildirishnomalar" aria-label="Bildirishnomalar" id="ordico"></a>
+          <a class="ib" href="#sevimlilar" aria-label="Sevimlilar" id="favico"></a>
+          <a class="ib cartb" href="#profil" aria-label="Profil" id="profico"></a>
+          <a class="ib cartb" href="#savat" aria-label="Savat" id="cartico"></a>
+        </div>
+        <form class="srch" role="search" id="srchf"><span id="srchic"></span><input id="q" type="search" placeholder="Bo‘yoq, kafel, laminat, usta yoki do‘kon" aria-label="Qidirish" autocomplete="off"><button type="button" class="x" data-act="clearq" aria-label="Tozalash" hidden id="qx"></button></form>
+        <nav class="dnav" id="dnav" aria-label="Bo‘limlar"></nav>
+      </div></header>
+      <main class="view" id="view"></main>
+      <footer class="foot" id="foot"></footer>
+    </div>
+    <nav class="tabbar" id="tabbar" aria-label="Asosiy menyu"></nav>
+    <div class="ov" id="ov"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
