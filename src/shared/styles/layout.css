@@ -1,0 +1,29 @@
+/* header */
+.hd{position:sticky;top:var(--stick);z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd-in{max-width:1240px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo loc acts" "srch srch srch";gap:10px 10px;align-items:center;padding-block:10px}
+.logo{grid-area:logo;display:flex;align-items:center;gap:7px;flex:none}
+.logo .wm{font:900 26px var(--f-logo);font-stretch:66%;text-transform:uppercase;color:var(--ink);line-height:.8;letter-spacing:.005em}
+.loc{grid-area:loc;justify-self:start;display:inline-flex;align-items:center;gap:5px;border:0;background:var(--surf);border-radius:999px;padding:6px 10px 6px 8px;font-size:13px;font-weight:600;color:var(--ink);max-width:100%;min-width:0}
+.loc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loc svg{flex:none}
+.acts{grid-area:acts;display:flex;gap:2px}
+.ib{position:relative;width:40px;height:40px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--ink)}
+.ib:hover{background:var(--surf)}
+.ib b{position:absolute;top:2px;right:1px;background:var(--y);color:var(--ink);font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.ib.cartb{display:none}
+.srch{grid-area:srch;display:flex;align-items:center;gap:8px;height:46px;background:var(--surf);border-radius:13px;padding:0 6px 0 14px;border:1.5px solid transparent;min-width:0}
+.srch:focus-within{border-color:var(--ink);background:#fff}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;height:100%}
+.srch input::placeholder{color:var(--mute)}
+.srch .x{border:0;background:transparent;color:var(--mute);width:32px;height:32px;display:grid;place-items:center;border-radius:8px}
+.dnav{display:none}
+
+.view{max-width:1240px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:14px 28px;min-height:60vh}
+
+
+.app{--tabh:0px;min-height:100vh;display:flex;flex-direction:column}
+.app > .view{width:100%;flex:1}
+.link{text-decoration:underline}
+.btn-reset{border:0;background:none;padding:0}
+.ov,.toast{position:fixed}
+.tabbar{position:fixed;left:0;right:0;bottom:0}

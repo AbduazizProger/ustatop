@@ -1,0 +1,23 @@
+/* Layout: mobile-first marketplace app (sketch order: location+search → reklama → smeta + e'lon + ustalar → kategoriyalar → TOP → tovarlar), widening to a desktop web layout via container queries. Single light theme by choice: this is a brand prototype. */
+:root{
+  --stick:env(safe-area-inset-top,0px); --tabh:0px;
+  color-scheme: light;
+  --y:#FFC800; --y2:#F2B900; --ylt:#FFF6CC;
+  --ink:#13233F; --ink2:#4E5A72; --mute:#8790A3; --line:#E3E7EE; --surf:#F2F4F8; --bg:#FFFFFF;
+  --ok:#17864A; --okbg:#E7F5EC; --warn:#A85A00; --warnbg:#FFF1DD; --info:#2456C9; --infobg:#E8EFFD; --red:#D43A3A;
+  --ch:#0E1A30; 
+  --f:"Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-logo:"Archivo", "Arial Narrow", sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+

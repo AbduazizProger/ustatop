@@ -1,0 +1,57 @@
+/* ===== desktop ===== */
+@media (max-width:899px){
+  .app{--tabh:62px;padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:grid}
+  .sm-bar{display:flex}
+}
+@media (min-width:900px){
+  .hd-in{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"logo loc srch acts" "nav nav nav nav";gap:6px 18px;padding-block:12px 0}
+  .logo .wm{font-size:30px}
+  .ib.cartb{display:grid}
+  .dnav{grid-area:nav;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-10px}
+  .dnav a{padding:10px 10px 12px;font-size:14px;font-weight:600;color:var(--ink2);border-bottom:2px solid transparent;white-space:nowrap}
+  .dnav a:hover{color:var(--ink)}
+  .dnav a.on{color:var(--ink);border-bottom-color:var(--y)}
+  .view{padding-block:22px 48px}
+  .home-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:stretch}
+  .home-top .tiles{margin-top:0}
+  .slide{min-height:232px;padding:28px}
+  .slide h3{font-size:30px}
+  .slide p{font-size:15px}
+  .slide .art{width:190px;height:190px}
+  .slide .btn{height:42px;font-size:14px}
+  .hs,.chips{margin-inline:0;padding-inline:0}
+  .cats{flex-wrap:wrap;gap:12px 6px}
+  .cat{width:92px}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px}
+  .pc.mini{width:190px}
+  .sec{margin-top:40px}
+  .sec-h h2{font-size:23px}
+  .how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;align-items:center;padding:24px}
+  .how .flow{margin-top:0}
+  .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+  .pd-img{position:sticky;top:calc(var(--stick) + 120px)}
+  .actbar{position:static;margin:18px 0 0;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+  .cols > aside{position:sticky;top:calc(var(--stick) + 120px)}
+  .sm-wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);align-items:start}
+  .sm-wrap .sm-res{position:relative}
+  .ulist{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .oflist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ov .sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(560px, calc(100% - 40px));border-radius:22px;max-height:84%;animation:fade .2s}
+  .sheet .grab{display:none}
+  .toast{bottom:28px}
+  .pf-groups{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cardsl{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+  .pf-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+  .pf-top .pf-stats{margin-top:0}
+  .foot{display:block;background:var(--surf);margin-top:20px}
+  .foot-in{max-width:1240px;margin:0 auto;padding:40px max(16px, env(safe-area-inset-right,0px)) 28px max(16px, env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;font-size:14px;color:var(--ink2)}
+  .foot h4{color:var(--ink);font-size:13.5px;margin-bottom:10px}
+  .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .foot p{margin:12px 0 0;max-width:32ch}
+}
+@media (min-width:900px) and (max-width:1100px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
