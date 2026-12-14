@@ -111,10 +111,6 @@ a.mr:hover,button.mr:hover{background:#FAFBFC}
 .ben li svg{color:var(--ok);flex:none}
 .danger-box{border:1px solid #F3C7C7;background:#FFF6F6;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .btn.red{background:var(--red);color:#fff}
-.smc{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.smc-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.smc-h b{font-size:15.5px}
-.smc .big{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .vstat{display:inline-flex;align-items:center;gap:6px}
 .au-back{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
 .au-brand{display:flex;align-items:center;gap:9px}

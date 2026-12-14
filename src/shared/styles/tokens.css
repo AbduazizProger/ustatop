@@ -1,4 +1,4 @@
-/* Layout: mobile-first marketplace app (sketch order: location+search → reklama → smeta + e'lon + ustalar → kategoriyalar → TOP → tovarlar), widening to a desktop web layout via container queries. Single light theme by choice: this is a brand prototype. */
+/* Layout: mobile-first marketplace app (sketch order: location+search → reklama → e'lon + ustalar → kategoriyalar → TOP → tovarlar), widening to a desktop web layout via container queries. Single light theme by choice: this is a brand prototype. */
 :root{
   --stick:env(safe-area-inset-top,0px); --tabh:0px;
   color-scheme: light;

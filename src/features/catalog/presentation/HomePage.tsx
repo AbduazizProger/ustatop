@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useServices } from '../../../app/services'
-import { cx, millions } from '../../../shared/lib/format'
+import { cx } from '../../../shared/lib/format'
 import { Icon } from '../../../shared/ui/Icon'
 import { Illustration } from '../../../shared/ui/Illustration'
-import { calculateEstimate } from '../../estimate/domain/calculate'
-import { defaultInput } from '../../estimate/domain/input'
 import type { Banner } from '../domain/content'
 import { CategoryRail, MoreLink, ProductCard } from './components'
 import { PromoCard } from './OffersPage'
@@ -48,7 +46,6 @@ export default function HomePage() {
   const { catalog, content } = useServices()
   const navigate = useNavigate()
   const patch = useCatalogFilter((s) => s.patch)
-  const example = useMemo(() => calculateEstimate(catalog, defaultInput), [catalog])
   const top = [...catalog.products].sort((a, b) => b.weeklyOrders - a.weeklyOrders).slice(0, 8)
   const feed = FEED.flatMap((id) => catalog.findProduct(id) ?? [])
   const flow = [['store', 'Do‘kon', 'bozorda'], ['wh', 'STROY skladi', 'bozor ichida'], ['truck', 'Siz', 'olib ketish yoki yetkazish']] as const
@@ -58,11 +55,6 @@ export default function HomePage() {
       <div className="home-top">
         <BannerCarousel banners={content.banners} />
         <div className="tiles">
-          <Link className="tile big" to="/smeta">
-            <span className="ico"><Icon name="calc" size={24} stroke={1.9} /></span><h3>Ta’mir smetasi</h3>
-            <p>Xonadon maydonini kiriting: ichki pardoz uchun materiallar, miqdor va narx</p>
-            <span className="ex">Masalan: 65 m², 3 xonali<b className="num">≈ {millions(example.total)} so‘m</b></span>
-          </Link>
           <Link className="tile sm" to="/elon"><span className="ico"><Icon name="mega" /></span><h3>E’lon bering</h3><p>Kerakli ustani e’lon orqali toping</p></Link>
           <Link className="tile sm" to="/ustalar"><span className="ico"><Icon name="helmet" /></span><h3>Ustalarni qidirish</h3><p>Elektrik, kafelchi, brigada</p></Link>
         </div>

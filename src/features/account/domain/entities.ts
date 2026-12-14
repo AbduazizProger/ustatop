@@ -1,5 +1,4 @@
 import type { DistrictId } from '../../catalog/domain/entities'
-import type { SavedEstimate } from '../../estimate/domain/input'
 
 export type AccountType = 'shaxs' | 'kompaniya' | 'usta'
 export const ACCOUNT_TYPE_LABEL: Record<AccountType, string> = { shaxs: 'Jismoniy shaxs', kompaniya: 'Kompaniya · B2B', usta: 'Usta' }
@@ -21,7 +20,7 @@ export interface Address { id: number; label: string; districtId: DistrictId; te
 export interface PaymentCard { id: number; kind: 'Uzcard' | 'Humo'; masked: string; expires: string; isDefault: boolean }
 export interface Notification { id: number; icon: 'truck' | 'tag' | 'mega' | 'check'; title: string; text: string; time: string; read: boolean; to: string }
 
-export interface AccountData { addresses: Address[]; cards: PaymentCard[]; notifications: Notification[]; estimates: SavedEstimate[] }
+export interface AccountData { addresses: Address[]; cards: PaymentCard[]; notifications: Notification[] }
 
 export const defaultOf = <T extends { isDefault: boolean }>(list: T[]): T | undefined => list.find((x) => x.isDefault) ?? list[0]
 

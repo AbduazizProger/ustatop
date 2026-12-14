@@ -15,9 +15,6 @@ import type { BaseId, Product } from '../domain/entities'
 import { Reviews } from './Reviews'
 import { BaseOptions, Badges, FavoriteButton, ProductCard } from './components'
 
-/** products that have a consumption norm in the estimate calculator */
-const USED_IN_ESTIMATE = [1, 3, 5, 6, 7, 9, 24, 25, 26, 28, 29, 30, 31, 34, 38, 39, 40, 41, 42, 43]
-
 function ProductView({ product: p }: { product: Product }) {
   const { catalog, directory } = useServices()
   const add = useCart((s) => s.add)
@@ -31,7 +28,7 @@ function ProductView({ product: p }: { product: Product }) {
   const spec = SPEC_BY_CATEGORY[p.categoryId]
   const masters = directory.masters.filter((m) => m.spec === spec).slice(0, 2)
   const similar = catalog.products.filter((x) => x.categoryId === p.categoryId && x.id !== p.id).slice(0, 6)
-  const specs = [['Kategoriya', category.name], ['Tavsif', p.spec], ['Sotuv birligi', p.unit], ['Og‘irligi', `${quantity(p.weight)} kg / ${p.unit}`], ['Smetada ishlatiladi', USED_IN_ESTIMATE.includes(p.id) ? 'Ha, sarf me’yori kiritilgan' : 'Yo‘q']]
+  const specs = [['Kategoriya', category.name], ['Tavsif', p.spec], ['Sotuv birligi', p.unit], ['Og‘irligi', `${quantity(p.weight)} kg / ${p.unit}`]]
 
   const addToCart = () => {
     if (!baseId) return

@@ -24,7 +24,7 @@ function TabBar() {
 }
 
 const FOOTER: [string, [string, string][]][] = [
-  ['Xaridorlarga', [['/bazalar', 'Qanday ishlaydi'], ['/smeta', 'Smeta kalkulyatori'], ['/buyurtmalar', 'Buyurtmalarim'], ['/profil', 'Profil'], ['/yordam', 'Yordam']]],
+  ['Xaridorlarga', [['/bazalar', 'Qanday ishlaydi'], ['/buyurtmalar', 'Buyurtmalarim'], ['/profil', 'Profil'], ['/yordam', 'Yordam']]],
   ['Ustalarga', [['/ustalar', 'Ustalar katalogi'], ['/elon', 'E’lon berish']]],
   ['Sotuvchilarga', [['/takliflar', 'Reklama joylari']]],
 ]
@@ -33,7 +33,7 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="foot-in">
-        <div><Logo size={28} wordSize={26} /><p>Toshkent bozorlaridagi qurilish do‘konlari bitta ilovada. Smeta, ustalar va bozor skladlari orqali yetkazish.</p></div>
+        <div><Logo size={28} wordSize={26} /><p>Toshkent bozorlaridagi qurilish do‘konlari bitta ilovada. Ustalar va bozor skladlari orqali yetkazish.</p></div>
         {FOOTER.map(([title, links]) => (
           <div key={title}><h4>{title}</h4><ul>
             {links.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}

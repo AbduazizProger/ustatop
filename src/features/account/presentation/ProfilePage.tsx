@@ -6,7 +6,6 @@ import { BrandMark, Icon } from '../../../shared/ui/Icon'
 import type { IconName } from '../../../shared/ui/icons'
 import { Sheet } from '../../../shared/ui/Sheet'
 import { toast } from '../../../shared/ui/toast'
-import { useEstimate } from '../../estimate/presentation/estimateStore'
 import { useMasters } from '../../masters/presentation/masterStore'
 import { isActive, orderSteps } from '../../orders/domain/entities'
 import { useOrders } from '../../orders/presentation/orderStore'
@@ -18,7 +17,7 @@ import { usePreferences } from './preferencesStore'
 
 function GuestProfile() {
   const navigate = useNavigate()
-  const benefits = ['Buyurtma holatini kuzatish', 'Smetalarni saqlash va qayta ochish', 'Ustalarga e’lon berish va takliflar olish', 'Manzil va kartalarni saqlash']
+  const benefits = ['Buyurtma holatini kuzatish', 'Ustalarga e’lon berish va takliflar olish', 'Manzil va kartalarni saqlash']
   return (
     <>
       <div className="ph"><div><h1>Profil</h1></div></div>
@@ -45,7 +44,6 @@ function MemberProfile({ user }: { user: User }) {
   const catalog = useCatalog()
   const navigate = useNavigate()
   const orders = useOrders((s) => s.orders)
-  const estimates = useEstimate((s) => s.saved.length)
   const posts = useMasters((s) => s.posts.length)
   const showMasters = useMasters((s) => s.show)
   const favorites = usePreferences((s) => s.favorites.length)
@@ -54,7 +52,7 @@ function MemberProfile({ user }: { user: User }) {
   const active = orders.filter(isActive)
   const unread = notifications.filter((n) => !n.read).length
   const openPosts = () => { showMasters('posts'); navigate('/ustalar') }
-  const stats: [string, number, string][] = [['/buyurtmalar', orders.length, 'Buyurtma'], ['/smetalarim', estimates, 'Smeta'], ['/ustalar', posts, 'E’lon'], ['/sevimlilar', favorites, 'Sevimli']]
+  const stats: [string, number, string][] = [['/buyurtmalar', orders.length, 'Buyurtma'], ['/ustalar', posts, 'E’lon'], ['/sevimlilar', favorites, 'Sevimli']]
 
   return (
     <>
@@ -76,7 +74,6 @@ function MemberProfile({ user }: { user: User }) {
       <div className="pf-groups">
         <Group title="Xaridlar">
           <MenuLink to="/buyurtmalar" icon="box" title="Buyurtmalarim" hint={active.length ? `${active.length} ta jarayonda` : 'Tarix va qayta buyurtma'} />
-          <MenuLink to="/smetalarim" icon="calc" title="Saqlangan smetalar" hint={estimates ? `${estimates} ta smeta` : 'Hali yo‘q'} />
           <MenuButton onClick={openPosts} icon="mega" title="Mening e’lonlarim" hint={posts ? `${posts} ta e’lon` : 'Ustalarga e’lon bering'} />
           <MenuLink to="/sevimlilar" icon="heart" title="Sevimlilar" hint={`${favorites} ta mahsulot`} />
         </Group>

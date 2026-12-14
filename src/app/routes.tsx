@@ -12,7 +12,6 @@ import CatalogPage from '../features/catalog/presentation/CatalogPage'
 import HomePage from '../features/catalog/presentation/HomePage'
 import OffersPage from '../features/catalog/presentation/OffersPage'
 import ProductPage from '../features/catalog/presentation/ProductPage'
-import { EstimatePage, SavedEstimatesPage } from '../features/estimate/presentation/pages'
 import { JobPostPage, MastersPage } from '../features/masters/presentation/pages'
 import { OrderPage, OrdersPage, SuccessPage } from '../features/orders/presentation/pages'
 import { Layout } from './layout/Layout'
@@ -31,8 +30,6 @@ export function AppRoutes() {
         <Route path="takliflar" element={<OffersPage />} />
         <Route path="bazalar" element={<BasesPage />} />
         <Route path="sevimlilar" element={<FavoritesPage />} />
-        <Route path="smeta" element={<EstimatePage />} />
-        <Route path="smetalarim" element={guarded('Saqlangan smetalar', <SavedEstimatesPage />)} />
         <Route path="ustalar" element={<MastersPage />} />
         <Route path="elon" element={<JobPostPage />} />
         <Route path="savat" element={<CartPage />} />

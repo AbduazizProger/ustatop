@@ -6,7 +6,6 @@ import { Icon } from '../../../shared/ui/Icon'
 import { PageHeader } from '../../../shared/ui/primitives'
 import { toast } from '../../../shared/ui/toast'
 import { useCart } from '../../cart/presentation/cartStore'
-import { useEstimate } from '../../estimate/presentation/estimateStore'
 import { useMasters } from '../../masters/presentation/masterStore'
 import { useOrders } from '../../orders/presentation/orderStore'
 import type { User } from '../domain/entities'
@@ -32,7 +31,6 @@ export function useSignIn() {
     const [data, orders] = await Promise.all([repositories.auth.getAccount(user), repositories.orders.list(user.phone)])
     useAccount.getState().signIn(user, data)
     useOrders.setState({ orders, lastPlaced: [] })
-    useEstimate.setState({ saved: data.estimates })
     navigate(next, { replace: true })
     toast(`${isNew ? 'Xush kelibsiz' : 'Qaytganingiz bilan'}, ${user.name.split(' ')[0]}!`)
   }
@@ -42,7 +40,6 @@ export function useSignIn() {
 export function signOut() {
   useAccount.getState().signOut()
   useOrders.getState().clear()
-  useEstimate.setState({ saved: [] })
   useMasters.setState({ posts: [] })
   useCart.getState().setPromo(null)
 }
@@ -57,7 +54,7 @@ export function RequireAuth({ title, children }: { title: string; children: Reac
       <PageHeader title={title} />
       <div className="guest">
         <i><Icon name="user" size={26} /></i><b style={{ fontSize: 17 }}>Tizimga kiring</b>
-        <p className="small muted" style={{ margin: 0, maxWidth: '36ch' }}>Buyurtmalar, smetalar, manzillar va kartalar hisobingizda saqlanadi.</p>
+        <p className="small muted" style={{ margin: 0, maxWidth: '36ch' }}>Buyurtmalar, manzillar va kartalar hisobingizda saqlanadi.</p>
         <button type="button" className="btn pri" onClick={() => navigate('/kirish', { state: { next: pathname } })}>Kirish yoki ro‘yxatdan o‘tish</button>
       </div>
     </>

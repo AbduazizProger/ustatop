@@ -31,7 +31,6 @@ function CartRow({ line, index }: { line: ShipmentLine; index: number }) {
         <div className="n">{p.name}</div>
         <div className="s">
           <Link className="link" to={`/dokon/${offer.storeId}`}>{catalog.store(offer.storeId).name}</Link> · {money(offer.price)} so‘m/{p.unit}
-          {line.fromEstimate && <> · <span className="tg info">Smetadan</span></>}
           {offer.unconfirmed && <> · <span className="tg warn">Narx tasdiqlanmagan</span></>}
         </div>
         <div className="r"><Stepper value={line.qty} onChange={(qty) => setQty(index, qty)} min={minQty(p)} step={p.step} /><b className="num">{sum(offer.price * line.qty)}</b></div>
@@ -67,7 +66,7 @@ export default function CartPage() {
     return (
       <>
         <PageHeader title="Savat" />
-        <div className="empty"><b>Savat bo‘sh</b>Katalogdan tanlang yoki smeta hisoblab, materiallarni bir bosishda qo‘shing.<br /><Link className="btn pri" to="/katalog">Katalogga o‘tish</Link> <Link className="btn sec" to="/smeta">Smeta hisoblash</Link></div>
+        <div className="empty"><b>Savat bo‘sh</b>Katalogdan kerakli materiallarni tanlang.<br /><Link className="btn pri" to="/katalog">Katalogga o‘tish</Link></div>
       </>
     )
   }

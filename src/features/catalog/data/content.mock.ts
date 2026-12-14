@@ -136,7 +136,7 @@ export const reviews: Review[] = [
   {
     author: "Dilnoza K.",
     stars: 5,
-    text: "Smetadan to‘g‘ridan-to‘g‘ri savatga qo‘shdim, miqdori aynan yetdi.",
+    text: "Ilovadan to‘g‘ridan-to‘g‘ri buyurtma qildim, hammasi aynan yetib keldi.",
     when: "2 hafta oldin"
   },
   {
@@ -173,10 +173,6 @@ export const faq: Faq[] = [
   {
     question: "Tovarni qaytarsa bo‘ladimi?",
     answer: "Ochilmagan qadoqdagi tovarni 14 kun ichida skladga qaytarish mumkin. Pul 3 ish kunida kartaga qaytadi. Kesilgan yoki aralashtirilgan materiallar qaytarilmaydi."
-  },
-  {
-    question: "Smeta qanchalik aniq?",
-    answer: "Smeta ichki pardoz ishlari uchun o‘rtacha sarf me’yorlari bo‘yicha hisoblanadi, aniqligi ±10–15%. Aniq hajmni usta o‘lchovdan keyin aytadi."
   },
   {
     question: "Kompaniya sifatida hisob-faktura olsam bo‘ladimi?",

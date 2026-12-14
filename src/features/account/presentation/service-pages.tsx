@@ -47,7 +47,7 @@ function DeleteAccount() {
       {confirming ? (
         <>
           <b>Hisobni o‘chirishni tasdiqlaysizmi?</b>
-          <span className="small muted">Buyurtmalar tarixi, smetalar, manzillar va kartalar o‘chadi. Bu amalni qaytarib bo‘lmaydi.</span>
+          <span className="small muted">Buyurtmalar tarixi, manzillar va kartalar o‘chadi. Bu amalni qaytarib bo‘lmaydi.</span>
           <div className="g2">
             <button type="button" className="btn sec" onClick={() => setConfirming(false)}>Bekor qilish</button>
             <button type="button" className="btn red" onClick={() => { signOut(); navigate('/'); toast('Hisob o‘chirildi') }}>Ha, o‘chirish</button>
@@ -97,7 +97,7 @@ export function SettingsPage() {
 }
 
 const CONTACTS = [['phone', '+998 71 200-00-00', 'Qo‘ng‘iroq markazi'], ['send', '@stroy_yordam', 'Telegram · odatda 5 daqiqada javob']] as const
-const TOPICS = ['Buyurtma bo‘yicha', 'To‘lov va qaytarish', 'Smeta kalkulyatori', 'Ustalar', 'Boshqa']
+const TOPICS = ['Buyurtma bo‘yicha', 'To‘lov va qaytarish', 'Ustalar', 'Boshqa']
 
 const copy = (value: string) => navigator.clipboard.writeText(value)
   .then(() => toast('Nusxa olindi'))

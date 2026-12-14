@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useServices } from '../../../app/services'
-import { millions, money, quantity, searchKey } from '../../../shared/lib/format'
+import { money, searchKey } from '../../../shared/lib/format'
 import { Icon } from '../../../shared/ui/Icon'
 import { Chip, Empty, PageHeader, Segmented } from '../../../shared/ui/primitives'
 import { toast } from '../../../shared/ui/toast'
@@ -9,8 +9,6 @@ import { useAccount } from '../../account/presentation/accountStore'
 import { usePreferences } from '../../account/presentation/preferencesStore'
 import { useRequireAuth } from '../../account/presentation/auth'
 import { useCatalogFilter } from '../../catalog/presentation/catalogStore'
-import { calculateEstimate } from '../../estimate/domain/calculate'
-import { useEstimate } from '../../estimate/presentation/estimateStore'
 import type { JobPost, SpecId } from '../domain/entities'
 import { MasterList } from './components'
 import { useMasters } from './masterStore'
@@ -22,7 +20,6 @@ function PostCard({ post: p }: { post: JobPost }) {
     <div className="post">
       <div className="post-h"><b>{p.title}</b><span className="tg y">Ustalar ko‘rmoqda</span></div>
       <div className="kv">{facts.map(([label, value]) => <div key={label}><small>{label}</small><b>{value}</b></div>)}</div>
-      {p.hasEstimate && <span className="tg info" style={{ marginTop: 10 }}>Smeta biriktirilgan: materiallar hisoblangan</span>}
     </div>
   )
 }
@@ -64,17 +61,13 @@ export function JobPostPage() {
   const navigate = useNavigate()
   const requireAuth = useRequireAuth()
   const publish = useMasters((s) => s.publish)
-  const { input, overrides, attachToPost, setAttachToPost } = useEstimate()
   const districtId = usePreferences((s) => s.districtId)
-  const estimate = calculateEstimate(catalog, input, overrides)
-  const volume = `${quantity(estimate.area)} m²`
   const [form, setForm] = useState(() => ({
-    spec: (attachToPost ? 'suvoqchi' : 'elektrik') as SpecId,
-    title: attachToPost ? `Xonadon ta’miri, ${volume}` : '',
-    volume: attachToPost ? volume : '',
+    spec: 'elektrik' as SpecId,
+    title: '',
+    volume: '',
     district: catalog.district(districtId).name,
     budget: '',
-    hasEstimate: attachToPost,
   }))
   const [files, setFiles] = useState<string[]>([])
   const signedIn = useAccount((s) => s.user !== null)
@@ -84,7 +77,6 @@ export function JobPostPage() {
     e.preventDefault()
     if (!signedIn) return requireAuth('/elon')
     publish({ ...form, title: form.title.trim() || 'Usta kerak', volume: form.volume.trim() || '—', budget: Number(form.budget) || 0 })
-    setAttachToPost(false)
     toast('E’lon joylandi')
     navigate('/ustalar')
   }
@@ -109,7 +101,6 @@ export function JobPostPage() {
             <Icon name="photo" size={22} /><span>{files.length ? `${files.length} ta fayl: ${files.join(', ')}` : 'Rasm yoki chizma qo‘shing (ixtiyoriy)'}</span>
             <input type="file" accept="image/*,.pdf" multiple onChange={(e) => setFiles(Array.from(e.target.files ?? [], (f) => f.name))} />
           </label>
-          <label className="chk"><input type="checkbox" checked={form.hasEstimate} onChange={(e) => edit({ hasEstimate: e.target.checked })} /> Smetani biriktirish ({millions(estimate.total)} so‘m, {volume})</label>
         </div>
         <button type="submit" className="btn pri full"><Icon name="mega" size={18} /> E’lonni joylash</button>
         <p className="small muted" style={{ margin: 0 }}>E’lon faqat mos yo‘nalish va tumandagi ustalarga ko‘rinadi. Telefon raqamingiz siz taklifni qabul qilganingizdan keyin ochiladi.</p>

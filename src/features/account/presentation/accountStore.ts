@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { AccountData, Address, Notification, PaymentCard, User } from '../domain/entities'
 
-interface AccountState extends Omit<AccountData, 'estimates'> {
+interface AccountState extends AccountData {
   user: User | null
   signIn: (user: User, data: AccountData) => void
   signOut: () => void
@@ -16,7 +16,7 @@ interface AccountState extends Omit<AccountData, 'estimates'> {
   notify: (notification: Omit<Notification, 'id' | 'read'>) => void
 }
 
-const empty: Omit<AccountData, 'estimates'> = { addresses: [], cards: [], notifications: [] }
+const empty: AccountData = { addresses: [], cards: [], notifications: [] }
 
 /** keeps exactly one default item in the list */
 const withDefault = <T extends { id: number; isDefault: boolean }>(list: T[], preferred?: number) => {

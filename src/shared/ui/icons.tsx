@@ -18,7 +18,6 @@ export const iconPaths = {
   left: <><path d="m15 6-6 6 6 6"/></>,
   right: <><path d="m9 6 6 6-6 6"/></>,
   down: <><path d="m6 9 6 6 6-6"/></>,
-  calc: <><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5v3M8.5 17.5h.01M12 17.5h.01"/></>,
   mega: <><path d="M3 10v4h3l7 4V6L6 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></>,
   helmet: <><path d="M4 16a8 8 0 0 1 16 0"/><path d="M3 16h18v3H3zM10 9V5.5h4V9"/></>,
   filter: <><path d="M4 6h16M7 12h10M10 18h4"/></>,

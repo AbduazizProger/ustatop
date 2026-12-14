@@ -107,7 +107,7 @@ export const masters: Master[] = [
     priceFrom: "kalitgacha m² 1 200 000 so‘mdan",
     initials: "AB",
     verified: true,
-    about: "Kvartira va uylarni kalitgacha ta’mirlash: suvoq, styajka, pardoz. Smeta asosida ishlaymiz.",
+    about: "Kvartira va uylarni kalitgacha ta’mirlash: suvoq, styajka, pardoz. Ishni kelishilgan narxda topshiramiz.",
     services: [
       {
         name: "Ta’mir kalitgacha",

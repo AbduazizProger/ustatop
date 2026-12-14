@@ -17,7 +17,7 @@ export interface Master {
 }
 
 /** a job request ("e'lon") published by a customer */
-export interface JobPost { id: number; title: string; spec: SpecId; volume: string; district: string; budget: number; hasEstimate: boolean }
+export interface JobPost { id: number; title: string; spec: SpecId; volume: string; district: string; budget: number }
 
 export const SPEC_BY_CATEGORY: Partial<Record<string, SpecId>> = {
   kafel: 'kafel', santex: 'santexnik', elektr: 'elektrik', boyoq: 'boyoqchi', sement: 'suvoqchi', gkl: 'gkl', oboi: 'boyoqchi',

@@ -15,7 +15,6 @@ export interface Order {
   shipping: number
   discount?: number
   status: OrderStatus
-  fromEstimate?: boolean
   pickupCode?: string
   slot?: string
   address?: string

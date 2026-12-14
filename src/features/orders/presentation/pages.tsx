@@ -25,7 +25,7 @@ export function OrdersPage() {
     return (
       <>
         <PageHeader title="Buyurtmalarim" />
-        <Empty title="Hali buyurtma yo‘q">Katalogdan tanlang yoki smetadagi materiallarni savatga qo‘shing.<br /><Link className="btn pri" to="/katalog">Katalogga o‘tish</Link></Empty>
+        <Empty title="Hali buyurtma yo‘q">Katalogdan kerakli materiallarni tanlang.<br /><Link className="btn pri" to="/katalog">Katalogga o‘tish</Link></Empty>
       </>
     )
   }
@@ -38,7 +38,6 @@ export function OrdersPage() {
             <Link to={`/buyurtma/${o.no}`} className="ord-h"><div><b>№{o.no}</b><small>{o.date} · {catalog.base(o.baseId).short} skladi · {o.mode === 'delivery' ? 'yetkazish' : 'olib ketish'}</small></div><StatusTag order={o} /></Link>
             <div className="small muted" style={{ marginTop: 8 }}>{o.items.map((i) => `${catalog.product(i.productId).name} × ${quantity(i.qty)}`).join(' · ')}</div>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
-              {o.fromEstimate && <span className="tg info">Smetadan</span>}
               <span className="tg gray">{sum(orderTotal(o))}</span>
               {o.slot && <span className="tg gray">{o.slot}</span>}
               {o.returnRequested && <span className="tg info">Qaytarish so‘rovi</span>}

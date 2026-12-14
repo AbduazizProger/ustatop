@@ -1,6 +1,6 @@
 import type { BaseId } from '../../catalog/domain/entities'
 
-export interface CartLine { productId: number; baseId: BaseId; qty: number; fromEstimate?: boolean }
+export interface CartLine { productId: number; baseId: BaseId; qty: number }
 export type ShipMode = 'pickup' | 'delivery'
 export interface ShipChoice { mode: ShipMode; slot: number; unload: boolean }
 export type PaymentMethod = 'click' | 'payme' | 'karta' | 'naqd'

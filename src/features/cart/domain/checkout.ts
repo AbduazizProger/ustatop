@@ -15,7 +15,6 @@ export function buildOrders(shipments: Shipment[], promo: string | null, payment
       items: s.lines.map((l) => ({ productId: l.productId, qty: l.qty, price: l.offer.price })),
       shipping: s.shippingCost,
       discount: share,
-      fromEstimate: s.lines.some((l) => l.fromEstimate),
       slot: delivery ? DELIVERY_SLOTS[s.ship.slot] : undefined,
       address: delivery ? address : undefined,
       payment,

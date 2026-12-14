@@ -4,7 +4,7 @@ import type { OrderRepository } from '../domain/OrderRepository'
 
 const seed: Order[] = [
   {
-    no: 1052, date: '8-noyabr, 11:20', baseId: 'qoyliq', mode: 'delivery', status: 3, fromEstimate: true, shipping: 285000, payment: 'click',
+    no: 1052, date: '8-noyabr, 11:20', baseId: 'qoyliq', mode: 'delivery', status: 3, shipping: 285000, payment: 'click',
     slot: 'Bugun, 14:00–17:00', address: 'Chilonzor, 9-kvartal, 14-uy, 32-xonadon',
     items: [{ productId: 1, qty: 40, price: 51500 }, { productId: 3, qty: 3, price: 183000 }],
   },
