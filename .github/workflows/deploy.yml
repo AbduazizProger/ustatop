@@ -19,11 +19,18 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - run: npm ci
-      - run: npm run build
+          cache-dependency-path: |
+            marketplace/package-lock.json
+            seller/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: marketplace
+      - run: npm ci && npm run build
+        working-directory: seller
+      # one site: marketplace at the root, seller cabinet under /seller/
+      - run: cp -r seller/dist marketplace/dist/seller
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: marketplace/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest
