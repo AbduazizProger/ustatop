@@ -12,10 +12,16 @@
   .side{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50;width:var(--sidew);overflow-y:auto;border-right:1px solid var(--line);background:#fff;padding:var(--stick) 12px 16px max(12px, env(safe-area-inset-left,0px))}
   .side .logo{height:70px;padding-left:12px;flex:none}
   .side nav{display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid var(--line)}
-  .side a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;font-size:14.5px;font-weight:600;color:var(--ink2)}
-  .side a:hover{background:var(--surf);color:var(--ink)}
+  .side a,.side-toggle{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;font-size:14.5px;font-weight:600;color:var(--ink2)}
+  .side-toggle{margin-top:auto;flex:none;border:0;background:none;text-align:left}
+  .side a:hover,.side-toggle:hover{background:var(--surf);color:var(--ink)}
   .side a.on{background:var(--y);color:var(--ink)}
   .side a b{margin-left:auto;background:var(--ink);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+  .app.mini{--sidew:76px}
+  .mini .side .logo{justify-content:center;padding:0}
+  .mini .side .wm,.mini .side span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .mini .side a,.mini .side-toggle{justify-content:center;padding:0;position:relative}
+  .mini .side a b{position:absolute;top:2px;right:2px;margin:0;min-width:18px;height:18px;font-size:10px}
   .view{padding-block:22px 48px}
   .home-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:stretch}
   .home-top .tiles{margin-top:0;grid-template-columns:minmax(0,1fr)}

@@ -4,6 +4,7 @@ import { cx } from '../../shared/lib/format'
 import { Icon } from '../../shared/ui/Icon'
 import { Toaster } from '../../shared/ui/Toaster'
 import { soon } from '../../features/account/presentation/menu'
+import { usePreferences } from '../../features/account/presentation/preferencesStore'
 import { useCart } from '../../features/cart/presentation/cartStore'
 import { Header } from './Header'
 import { Logo } from './Logo'
@@ -48,11 +49,12 @@ function Footer() {
 
 export function Layout() {
   const { pathname } = useLocation()
+  const collapsed = usePreferences((s) => s.sidebarCollapsed)
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
   return (
-    <div className="app">
+    <div className={cx('app', collapsed && 'mini')}>
       <Sidebar />
       <Header />
       <main className="view"><Outlet /></main>
