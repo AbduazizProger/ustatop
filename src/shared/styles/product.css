@@ -19,8 +19,6 @@
 .pc .btn{margin-top:8px;height:40px;font-size:13.5px;border-radius:11px}
 .pc.ad .pc-img{box-shadow:inset 0 0 0 1.5px var(--y)}
 .pc.mini{width:150px}
-.rank{position:absolute;left:8px;bottom:8px;font-weight:800;font-size:13px;background:var(--ink);color:#fff;border-radius:8px;min-width:26px;height:26px;display:grid;place-items:center;padding:0 6px}
-.rank.r1{background:var(--y);color:var(--ink)}
 
 /* how it works */
 .how{background:var(--ink);color:#fff;border-radius:20px;padding:18px}

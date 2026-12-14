@@ -1,11 +1,10 @@
-// smaller catalog screens: store, top list, bases, favourites
+// smaller catalog screens: store, bases, favourites
 import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useServices } from '../../../app/services'
 import { cx, initials, money, rating } from '../../../shared/lib/format'
-import { Icon, Star } from '../../../shared/ui/Icon'
-import { Illustration } from '../../../shared/ui/Illustration'
-import { Chip, Empty, PageHeader } from '../../../shared/ui/primitives'
+import { Icon } from '../../../shared/ui/Icon'
+import { Empty, PageHeader } from '../../../shared/ui/primitives'
 import { toast } from '../../../shared/ui/toast'
 import { usePreferences } from '../../account/presentation/preferencesStore'
 import { LocationSheet } from '../../account/presentation/LocationSheet'
@@ -39,37 +38,6 @@ export function StorePage() {
         <div className="sec-h"><h2>Mahsulotlar</h2><span className="small muted">{products.length} ta</span></div>
         <div className="grid">{products.map((p) => <ProductCard key={p.id} product={p} />)}</div>
       </section>
-    </>
-  )
-}
-
-const TOP_TABS = [['sold', 'Eng ko‘p sotilgan'], ['pop', 'Ommabop'], ['choice', 'Xaridorlar tanlovi']] as const
-
-export function TopPage() {
-  const { catalog } = useServices()
-  const [tab, setTab] = useState<(typeof TOP_TABS)[number][0]>('sold')
-  const score = { sold: (p: { weeklyOrders: number }) => p.weeklyOrders, pop: (p: { reviewCount: number }) => p.reviewCount, choice: (p: { rating: number; reviewCount: number }) => p.rating * Math.log(p.reviewCount) }[tab]
-  const products = [...catalog.products].sort((a, b) => score(b) - score(a)).slice(0, 15)
-  return (
-    <>
-      <PageHeader title="TOP mahsulotlar" subtitle="Toshkent bo‘yicha, oxirgi 7 kun" />
-      <div className="chips" style={{ marginBottom: 10 }}>{TOP_TABS.map(([id, name]) => <Chip key={id} on={tab === id} onClick={() => setTab(id)}>{name}</Chip>)}</div>
-      <div>
-        {products.map((p, i) => (
-          <Link key={p.id} className="tr" to={`/mahsulot/${p.id}`}>
-            <span className="no">{i + 1}</span>
-            <span className="im"><Illustration art={p.art} /></span>
-            <span>
-              <b>{p.name}</b>
-              <small>
-                {tab === 'sold' ? <span className="fire"><Icon name="fire" size={12} /> {money(p.weeklyOrders)} buyurtma</span> : <><Star size={11} /> {rating(p.rating)} · {p.reviewCount} sharh</>}
-                {' '}· {catalog.offers(p.id).length} bazada
-              </small>
-            </span>
-            <span className="p num">{money(catalog.minOffer(p.id).price)}<br /><small style={{ fontWeight: 500 }}>so‘m/{p.unit}</small></span>
-          </Link>
-        ))}
-      </div>
     </>
   )
 }

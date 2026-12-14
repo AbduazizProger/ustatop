@@ -6,6 +6,7 @@ import { Chip, PageHeader } from '../../../shared/ui/primitives'
 import { activeFilterCount, searchProducts, type CatalogFilter, type SortId } from '../domain/search'
 import { CategoryRail, ProductCard } from './components'
 import { useCatalogFilter } from './catalogStore'
+import { AdSell, OffersSection } from './offers'
 
 const SUGGESTIONS = ['laminat', 'kafel kleyi', 'gipsokarton', 'oboi', 'akril bo‘yoq', 'aralashtirgich']
 const SORTS: [SortId, string][] = [['pop', 'Ommabop'], ['cheap', 'Arzonroq'], ['dear', 'Qimmatroq'], ['rate', 'Reyting']]
@@ -46,6 +47,7 @@ export default function CatalogPage() {
   const [filtering, setFiltering] = useState(false)
   const products = searchProducts(catalog, filter)
   const count = activeFilterCount(filter)
+  const browsing = !filter.query.trim() && filter.categoryId === 'all'
   const caption = [
     `${products.length} ta mahsulot`,
     filter.categoryId !== 'all' && catalog.category(filter.categoryId).name,
@@ -61,12 +63,13 @@ export default function CatalogPage() {
         <Chip on={filter.baseId === 'all'} onClick={() => patch({ baseId: 'all' })}>Barcha bazalar</Chip>
         {catalog.bases.map((b) => <Chip key={b.id} on={filter.baseId === b.id} onClick={() => patch({ baseId: b.id })}><Icon name="wh" size={14} /> {b.short}</Chip>)}
       </div>
-      {!filter.query.trim() && filter.categoryId === 'all' && (
+      {browsing && (
         <div className="chips" style={{ marginBottom: 12 }}>
           <span className="small muted" style={{ alignSelf: 'center', whiteSpace: 'nowrap' }}>Ko‘p qidiriladi:</span>
           {SUGGESTIONS.map((query) => <Chip key={query} onClick={() => patch({ query })}>{query}</Chip>)}
         </div>
       )}
+      {browsing && !count && <OffersSection />}
       <p className="small muted" style={{ margin: '0 0 12px' }}>{caption}</p>
       <div className="grid">
         {products.map((p) => <ProductCard key={p.id} product={p} />)}
@@ -77,6 +80,7 @@ export default function CatalogPage() {
           </div>
         )}
       </div>
+      {browsing && !count && <AdSell />}
       {filtering && <FilterSheet onClose={() => setFiltering(false)} />}
     </>
   )

@@ -12,7 +12,7 @@ const demoData: AccountData = {
   cards: [{ id: 1, kind: 'Uzcard', masked: '8600 •••• •••• 4417', expires: '08/28', isDefault: true }],
   notifications: [
     { id: 1, icon: 'truck', title: 'Buyurtma №1052 yo‘lda', text: 'Isuzu, 5 t · haydovchi taxminan 40 daqiqada yetib boradi', time: '12 daqiqa oldin', read: false, to: '/buyurtmalar' },
-    { id: 3, icon: 'mega', title: 'Hafta aksiyasi: kafel kleyi 50% arzon', text: 'Kafel House · Yangiobod skladi', time: 'Kecha', read: true, to: '/takliflar' },
+    { id: 3, icon: 'mega', title: 'Hafta aksiyasi: kafel kleyi 50% arzon', text: 'Kafel House · Yangiobod skladi', time: 'Kecha', read: true, to: '/katalog' },
     { id: 4, icon: 'check', title: 'Buyurtma №1047 olib ketildi', text: 'Sergeli skladi · sharh qoldirishingiz mumkin', time: '2-noyabr', read: true, to: '/buyurtmalar' },
   ],
 }
@@ -20,7 +20,7 @@ const demoData: AccountData = {
 const welcome: AccountData = {
   addresses: [],
   cards: [],
-  notifications: [{ id: 1, icon: 'check', title: 'Xush kelibsiz!', text: 'Birinchi buyurtmaga yetkazish bepul (1 000 000 so‘mdan yuqori)', time: 'Hozir', read: false, to: '/takliflar' }],
+  notifications: [{ id: 1, icon: 'check', title: 'Xush kelibsiz!', text: 'Birinchi buyurtmaga yetkazish bepul (1 000 000 so‘mdan yuqori)', time: 'Hozir', read: false, to: '/katalog' }],
 }
 
 export class MockAuthRepository implements AuthRepository {

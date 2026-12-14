@@ -31,15 +31,14 @@ export function FavoriteButton({ productId, size = 17, style }: { productId: num
   )
 }
 
-export function ProductCard({ product: p, mini, rank }: { product: Product; mini?: boolean; rank?: number }) {
+export function ProductCard({ product: p, mini }: { product: Product; mini?: boolean }) {
   const catalog = useCatalog()
   const [picking, setPicking] = useState(false)
   const to = `/mahsulot/${p.id}`
   return (
-    <article className={cx('pc', p.sponsor && !rank && 'ad', mini && 'mini')}>
+    <article className={cx('pc', p.sponsor && 'ad', mini && 'mini')}>
       <Link className="pc-img" to={to} aria-label={p.name}>
         <Illustration art={p.art} />
-        {rank && <span className={cx('rank', rank === 1 && 'r1')}>{rank}</span>}
         <Badges product={p} />
       </Link>
       <FavoriteButton productId={p.id} />

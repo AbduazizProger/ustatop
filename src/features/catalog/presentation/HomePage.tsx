@@ -6,7 +6,6 @@ import { Icon } from '../../../shared/ui/Icon'
 import { Illustration } from '../../../shared/ui/Illustration'
 import type { Banner } from '../domain/content'
 import { CategoryRail, MoreLink, ProductCard } from './components'
-import { PromoCard } from './OffersPage'
 import { useCatalogFilter } from './catalogStore'
 
 const FEED = [24, 1, 28, 30, 40, 38, 35, 36, 5, 29, 34, 7, 26, 43, 37, 42]
@@ -46,7 +45,6 @@ export default function HomePage() {
   const { catalog, content } = useServices()
   const navigate = useNavigate()
   const patch = useCatalogFilter((s) => s.patch)
-  const top = [...catalog.products].sort((a, b) => b.weeklyOrders - a.weeklyOrders).slice(0, 8)
   const feed = FEED.flatMap((id) => catalog.findProduct(id) ?? [])
   const flow = [['store', 'Do‘kon', 'bozorda'], ['wh', 'STROY skladi', 'bozor ichida'], ['truck', 'Siz', 'olib ketish yoki yetkazish']] as const
 
@@ -65,11 +63,6 @@ export default function HomePage() {
         <CategoryRail onSelect={(categoryId) => { patch({ categoryId }); navigate('/katalog') }} />
       </section>
 
-      <section className="sec">
-        <div className="sec-h"><div><h2><Icon name="fire" /> TOP mahsulotlar</h2><p>Bu hafta eng ko‘p sotilganlar</p></div><MoreLink to="/top">Hammasi</MoreLink></div>
-        <div className="hs">{top.map((p, i) => <ProductCard key={p.id} product={p} mini rank={i + 1} />)}</div>
-      </section>
-
       <section className="sec how">
         <div>
           <h3>Qanday ishlaydi?</h3>
@@ -82,11 +75,6 @@ export default function HomePage() {
             <div key={title} className="st"><i><Icon name={icon} size={18} /></i><b>{title}</b>{text}</div>,
           ])}
         </div>
-      </section>
-
-      <section className="sec">
-        <div className="sec-h"><div><h2>Maxsus takliflar</h2><p>Chegirmalar, aksiyalar va yangiliklar</p></div><MoreLink to="/takliflar">Hammasi</MoreLink></div>
-        <div className="hs">{content.promotions.filter((_, i) => i % 2 === 0).map((o) => <PromoCard key={o.title} promotion={o} style={{ width: 280 }} />)}</div>
       </section>
 
       <section className="sec">

@@ -26,7 +26,7 @@ function TabBar() {
 const FOOTER: [string, [string, string][]][] = [
   ['Xaridorlarga', [['/bazalar', 'Qanday ishlaydi'], ['/buyurtmalar', 'Buyurtmalarim'], ['/profil', 'Profil'], ['/yordam', 'Yordam']]],
   ['Ustalarga', [['/ustalar', 'Ustalar katalogi'], ['/elon', 'E’lon berish']]],
-  ['Sotuvchilarga', [['/takliflar', 'Reklama joylari']]],
+  ['Sotuvchilarga', [['/katalog', 'Reklama joylari']]],
 ]
 
 function Footer() {

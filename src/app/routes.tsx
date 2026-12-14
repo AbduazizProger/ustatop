@@ -7,10 +7,9 @@ import ProfilePage from '../features/account/presentation/ProfilePage'
 import { HelpPage, NotificationsPage, SettingsPage } from '../features/account/presentation/service-pages'
 import CartPage from '../features/cart/presentation/CartPage'
 import CheckoutPage from '../features/cart/presentation/CheckoutPage'
-import { BasesPage, FavoritesPage, StorePage, TopPage } from '../features/catalog/presentation/browse'
+import { BasesPage, FavoritesPage, StorePage } from '../features/catalog/presentation/browse'
 import CatalogPage from '../features/catalog/presentation/CatalogPage'
 import HomePage from '../features/catalog/presentation/HomePage'
-import OffersPage from '../features/catalog/presentation/OffersPage'
 import ProductPage from '../features/catalog/presentation/ProductPage'
 import { JobPostPage, MastersPage } from '../features/masters/presentation/pages'
 import { OrderPage, OrdersPage, SuccessPage } from '../features/orders/presentation/pages'
@@ -26,8 +25,6 @@ export function AppRoutes() {
         <Route path="katalog" element={<CatalogPage />} />
         <Route path="mahsulot/:id" element={<ProductPage />} />
         <Route path="dokon/:id" element={<StorePage />} />
-        <Route path="top" element={<TopPage />} />
-        <Route path="takliflar" element={<OffersPage />} />
         <Route path="bazalar" element={<BasesPage />} />
         <Route path="sevimlilar" element={<FavoritesPage />} />
         <Route path="ustalar" element={<MastersPage />} />
