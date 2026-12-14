@@ -8,6 +8,7 @@ import { useCart } from '../../features/cart/presentation/cartStore'
 import { Header } from './Header'
 import { Logo } from './Logo'
 import { TABS, useIsActive } from './navigation'
+import { Sidebar } from './Sidebar'
 
 function TabBar() {
   const isActive = useIsActive()
@@ -52,6 +53,7 @@ export function Layout() {
   }, [pathname])
   return (
     <div className="app">
+      <Sidebar />
       <Header />
       <main className="view"><Outlet /></main>
       <Footer />

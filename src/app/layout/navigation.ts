@@ -1,12 +1,12 @@
 import { useLocation } from 'react-router-dom'
 import type { IconName } from '../../shared/ui/icons'
 
-export const DESKTOP_NAV: [string, string][] = [['/', 'Bosh sahifa'], ['/katalog', 'Katalog'], ['/ustalar', 'Ustalar'], ['/bazalar', 'Bazalar'], ['/buyurtmalar', 'Buyurtmalar']]
+export const DESKTOP_NAV: [string, string, IconName][] = [['/', 'Bosh sahifa', 'home'], ['/katalog', 'Katalog', 'grid'], ['/ustalar', 'Ustalar', 'helmet'], ['/bazalar', 'Bazalar', 'wh'], ['/buyurtmalar', 'Buyurtmalar', 'box'], ['/savat', 'Savat', 'cart']]
 export const TABS: [string, string, IconName][] = [['/', 'Asosiy', 'home'], ['/katalog', 'Katalog', 'grid'], ['/savat', 'Savat', 'cart'], ['/profil', 'Profil', 'user']]
 
 const PROFILE_SCREENS = ['buyurtma', 'tayyor', 'profil', 'profil-tahrir', 'manzillar', 'kartalar', 'bildirishnomalar', 'sozlamalar', 'yordam', 'kompaniya', 'kirish', 'buyurtmalar', 'sevimlilar']
 /** screens that keep a parent tab highlighted */
-const CHILDREN: Record<string, string[]> = { '/katalog': ['mahsulot', 'dokon'], '/profil': PROFILE_SCREENS }
+const CHILDREN: Record<string, string[]> = { '/katalog': ['mahsulot', 'dokon'], '/buyurtmalar': ['buyurtma'], '/profil': PROFILE_SCREENS }
 
 export function useIsActive() {
   const screen = useLocation().pathname.split('/')[1]

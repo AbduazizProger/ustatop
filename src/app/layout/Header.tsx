@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { cx, initials } from '../../shared/lib/format'
+import { initials } from '../../shared/lib/format'
 import { Icon } from '../../shared/ui/Icon'
 import { useAccount } from '../../features/account/presentation/accountStore'
 import { LocationSheet } from '../../features/account/presentation/LocationSheet'
@@ -9,7 +9,6 @@ import { useCart } from '../../features/cart/presentation/cartStore'
 import { useCatalogFilter } from '../../features/catalog/presentation/catalogStore'
 import { useCatalog } from '../services'
 import { Logo } from './Logo'
-import { DESKTOP_NAV, useIsActive } from './navigation'
 
 function Search() {
   const navigate = useNavigate()
@@ -32,7 +31,6 @@ function Search() {
 
 export function Header() {
   const catalog = useCatalog()
-  const isActive = useIsActive()
   const districtId = usePreferences((s) => s.districtId)
   const user = useAccount((s) => s.user)
   const unread = useAccount((s) => s.notifications.some((n) => !n.read))
@@ -52,10 +50,6 @@ export function Header() {
           <Link className="ib cartb" to="/savat" aria-label="Savat"><Icon name="cart" size={22} />{cartCount > 0 && <b>{cartCount}</b>}</Link>
         </div>
         <Search />
-        <nav className="dnav" aria-label="Bo‘limlar">
-          {DESKTOP_NAV.map(([to, label]) => <Link key={to} to={to} className={cx(isActive(to) && 'on')}>{label}</Link>)}
-          <Link to="/savat" className={cx(isActive('/savat') && 'on')}>Savat{cartCount ? ` · ${cartCount}` : ''}</Link>
-        </nav>
       </div>
       {locating && <LocationSheet onClose={() => setLocating(false)} />}
     </header>

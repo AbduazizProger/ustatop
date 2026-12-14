@@ -16,7 +16,7 @@
 .srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;height:100%}
 .srch input::placeholder{color:var(--mute)}
 .srch .x{border:0;background:transparent;color:var(--mute);width:32px;height:32px;display:grid;place-items:center;border-radius:8px}
-.dnav{display:none}
+.side{display:none}
 
 .view{max-width:1240px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:14px 28px;min-height:60vh}
 
