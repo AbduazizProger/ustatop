@@ -49,12 +49,12 @@ function Footer() {
 
 export function Layout() {
   const { pathname } = useLocation()
-  const collapsed = usePreferences((s) => s.sidebarCollapsed)
+  const pinned = usePreferences((s) => s.sidebarPinned)
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
   return (
-    <div className={cx('app', collapsed && 'mini')}>
+    <div className={cx('app', pinned && 'pinned')}>
       <Sidebar />
       <Header />
       <main className="view"><Outlet /></main>

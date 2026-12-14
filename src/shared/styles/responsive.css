@@ -8,20 +8,26 @@
   .logo .wm{font-size:30px}
   .hd .logo{display:none}
   .ib.cartb{display:grid}
-  .app{--sidew:232px;padding-left:var(--sidew)}
-  .side{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50;width:var(--sidew);overflow-y:auto;border-right:1px solid var(--line);background:#fff;padding:var(--stick) 12px 16px max(12px, env(safe-area-inset-left,0px))}
-  .side .logo{height:70px;padding-left:12px;flex:none}
+  /* sidebar: an icon rail that opens over the page on hover; pinned, it stays open and pushes the page */
+  .app{--rail:76px;--sideopen:248px;padding-left:var(--rail)}
+  .app.pinned{padding-left:var(--sideopen)}
+  .side{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50;width:var(--rail);overflow:hidden auto;border-right:1px solid var(--line);background:#fff;padding:var(--stick) 12px 16px;transition:width .18s ease,box-shadow .18s ease}
+  .side:hover,.side:has(:focus-visible),.pinned .side{width:var(--sideopen)}
+  .side:hover,.side:has(:focus-visible){transition-delay:.08s}
+  .app:not(.pinned) .side:is(:hover,:has(:focus-visible)){box-shadow:12px 0 32px rgba(19,35,63,.12)}
+  .side .logo{height:70px;padding-left:10px;flex:none}
   .side nav{display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid var(--line)}
-  .side a,.side-toggle{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;font-size:14.5px;font-weight:600;color:var(--ink2)}
-  .side-toggle{margin-top:auto;flex:none;border:0;background:none;text-align:left}
-  .side a:hover,.side-toggle:hover{background:var(--surf);color:var(--ink)}
-  .side a.on{background:var(--y);color:var(--ink)}
-  .side a b{margin-left:auto;background:var(--ink);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
-  .app.mini{--sidew:76px}
-  .mini .side .logo{justify-content:center;padding:0}
-  .mini .side .wm,.mini .side span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .mini .side a,.mini .side-toggle{justify-content:center;padding:0;position:relative}
-  .mini .side a b{position:absolute;top:2px;right:2px;margin:0;min-width:18px;height:18px;font-size:10px}
+  .side a:not(.logo),.side-pin{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 0 0 15px;border-radius:12px;font-size:14.5px;font-weight:600;color:var(--ink2);white-space:nowrap;position:relative;flex:none}
+  .side svg{flex:none}
+  .side-pin{margin-top:auto;border:0;background:none;text-align:left}
+  .side a:not(.logo):hover,.side-pin:hover{background:var(--surf);color:var(--ink)}
+  .side a.on,.side a.on:not(.logo):hover{background:var(--y);color:var(--ink)}
+  .side-pin[aria-pressed="true"]{color:var(--ink)}
+  .side-pin[aria-pressed="true"] svg{fill:currentColor}
+  .side .wm,.side nav span,.side-pin span{opacity:0;transition:opacity .15s}
+  .side:is(:hover,:has(:focus-visible)) :is(.wm,nav span,.side-pin span),.pinned .side :is(.wm,nav span,.side-pin span){opacity:1}
+  .side a b{position:absolute;left:30px;top:3px;background:var(--ink);color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+  .side:is(:hover,:has(:focus-visible)) a b,.pinned .side a b{left:auto;right:10px;top:12px}
   .view{padding-block:22px 48px}
   .home-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:stretch}
   .home-top .tiles{margin-top:0;grid-template-columns:minmax(0,1fr)}
